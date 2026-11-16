@@ -16,22 +16,42 @@ const words = ["Adithya", "Shashikumaar", "Gurikar"];
 // How much the letter directly under the cursor grows (0.25 = +25%). Keep it subtle.
 const MAX_ZOOM = 0.25;
 
+type Tone = "gold" | "red";
+
+// Metallic gradients, sliced per letter so each word reads as ONE continuous shiny surface.
+const GRADIENT: Record<Tone, string> = {
+  gold: "linear-gradient(120deg, #b8841f 0%, #f6dc84 22%, #e0b13c 42%, #a8761a 62%, #f3d36f 82%, #c99a2e 100%)",
+  red: "linear-gradient(120deg, #8f0f16 0%, #ff5a5f 24%, #e11d2a 44%, #a3121c 64%, #f0464e 84%, #b3141f 100%)",
+};
+const FALLBACK: Record<Tone, string> = { gold: "#e0b13c", red: "#e11d2a" };
+
 function Letter({
   char,
-  accent,
+  tone,
+  size,
   delay,
   mx,
   my,
   radius,
 }: {
   char: string;
-  accent?: boolean;
+  tone: Tone;
+  size: number | null;
   delay: number;
   mx: MotionValue<number>;
   my: MotionValue<number>;
   radius: MotionValue<number>;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
+
+  // Where this letter sits inside its word, so the gradient lines up across letters.
+  const [slice, setSlice] = useState<{ w: number; x: number } | null>(null);
+  useEffect(() => {
+    const el = ref.current;
+    const last = el?.parentElement?.lastElementChild as HTMLElement | null | undefined;
+    if (!el || !last) return;
+    setSlice({ w: last.offsetLeft + last.offsetWidth, x: el.offsetLeft });
+  }, [size]);
 
   // Distance from the cursor to this letter's centre. offsetLeft/Top are layout values,
   // so they aren't affected by the scale transform (no feedback wobble).
@@ -54,8 +74,22 @@ function Letter({
       initial={{ y: "110%" }}
       animate={{ y: 0 }}
       transition={{ duration: 0.9, delay, ease: [0.16, 1, 0.3, 1] }}
-      style={{ scale, originY: 1 }}
-      className={`inline-block transform-gpu will-change-transform ${accent ? "text-accent" : "text-paper"}`}
+      style={
+        slice
+          ? {
+              scale,
+              originY: 1,
+              backgroundImage: GRADIENT[tone],
+              backgroundSize: `${slice.w}px 100%`,
+              backgroundPosition: `${-slice.x}px 0`,
+              backgroundRepeat: "no-repeat",
+              WebkitBackgroundClip: "text",
+              backgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+            }
+          : { scale, originY: 1, color: FALLBACK[tone] }
+      }
+      className="inline-block transform-gpu will-change-transform"
     >
       {char}
     </motion.span>
@@ -64,13 +98,15 @@ function Letter({
 
 function Word({
   text,
-  accent,
+  tone,
+  size,
   base,
   settled,
   ...rest
 }: {
   text: string;
-  accent?: boolean;
+  tone: Tone;
+  size: number | null;
   base: number;
   settled: boolean;
   mx: MotionValue<number>;
@@ -81,7 +117,7 @@ function Word({
     // overflow is hidden only during the entrance reveal; after that letters may grow past the box
     <span className={`flex ${settled ? "overflow-visible" : "overflow-hidden"}`}>
       {text.split("").map((c, i) => (
-        <Letter key={i} char={c} accent={accent} delay={0.1 + base + i * 0.04} {...rest} />
+        <Letter key={i} char={c} tone={tone} size={size} delay={0.1 + base + i * 0.04} {...rest} />
       ))}
     </span>
   );
@@ -93,7 +129,7 @@ export default function Hero() {
   // Soft orange glow that follows the mouse
   const gx = useSpring(useMotionValue(50), { stiffness: 80, damping: 20 });
   const gy = useSpring(useMotionValue(40), { stiffness: 80, damping: 20 });
-  const bg = useMotionTemplate`radial-gradient(600px circle at ${gx}% ${gy}%, rgba(255,77,0,0.22), transparent 60%)`;
+  const bg = useMotionTemplate`radial-gradient(600px circle at ${gx}% ${gy}%, rgba(225,29,42,0.24), transparent 60%), radial-gradient(240px circle at ${gx}% ${gy}%, rgba(224,177,60,0.13), transparent 70%)`;
 
   // Cursor position relative to the name block, plus the dock-effect radius
   const mx = useMotionValue(-99999);
@@ -135,8 +171,8 @@ export default function Hero() {
   }, [radius, reduce]);
 
   return (
-    <section
-      className="relative z-10 min-h-screen bg-ink text-paper flex flex-col justify-end px-6 md:px-12 pb-10 pt-28 overflow-hidden"
+    <section data-nav="dark"
+      className="relative z-10 min-h-screen black-shine text-paper flex flex-col justify-end px-6 md:px-12 pb-10 pt-28 overflow-hidden"
       onMouseMove={(e) => {
         const r = e.currentTarget.getBoundingClientRect();
         gx.set(((e.clientX - r.left) / r.width) * 100);
@@ -161,12 +197,12 @@ export default function Hero() {
           style={{ fontSize: size ?? "12vw", visibility: ready ? "visible" : "hidden" }}
           className="relative font-display uppercase leading-[0.9] tracking-tight w-max flex flex-col"
         >
-          <Word text={words[0]} base={0} settled={settled} mx={mx} my={my} radius={radius} />
-          <Word text={words[1]} base={0.2} settled={settled} mx={mx} my={my} radius={radius} />
-          <Word text={words[2]} accent base={0.45} settled={settled} mx={mx} my={my} radius={radius} />
+          <Word text={words[0]} tone="gold" size={size} base={0} settled={settled} mx={mx} my={my} radius={radius} />
+          <Word text={words[1]} tone="gold" size={size} base={0.2} settled={settled} mx={mx} my={my} radius={radius} />
+          <Word text={words[2]} tone="red" size={size} base={0.45} settled={settled} mx={mx} my={my} radius={radius} />
         </h1>
 
-        <div className="mt-10 pt-4 border-t border-paper/30 grid grid-cols-1 md:grid-cols-3 gap-6 font-mono text-xs uppercase tracking-widest">
+        <div className="mt-10 pt-4 border-t rule-rcb grid grid-cols-1 md:grid-cols-3 gap-6 font-mono text-xs uppercase tracking-widest">
           <p className="text-paper/70 normal-case tracking-normal text-base font-sans max-w-sm">
             Master of Computer Science student at UIUC. Data engineer building GenAI products and ETL pipelines.
           </p>

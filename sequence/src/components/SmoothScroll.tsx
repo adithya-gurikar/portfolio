@@ -30,9 +30,9 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
 
     // lerp-based smoothing: continuous easing toward the target, no fixed-duration "steps"
     const lenis = new Lenis({
-      lerp: 0.085,
+      lerp: 0.07,
       smoothWheel: true,
-      wheelMultiplier: 0.9,
+      wheelMultiplier: 1,
       touchMultiplier: 1.4,
       prevent: (node) => node.classList?.contains("no-lenis"),
     });
@@ -50,6 +50,14 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     }
     rafId = requestAnimationFrame(raf);
 
+    // Pause the shine sweeps on sections that are offscreen (saves GPU work while scrolling)
+    const sheenObs = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => (e.target as HTMLElement).classList.toggle("sheen-off", !e.isIntersecting)),
+      { rootMargin: "100px 0px" }
+    );
+    document.querySelectorAll(".cream-shine, .black-shine, .gold-shine, .red-shine").forEach((el) => sheenObs.observe(el));
+
     // Also reset on beforeunload so browser snapshot is at 0
     const handleBeforeUnload = () => {
       window.scrollTo(0, 0);
@@ -58,6 +66,7 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
 
     return () => {
       window.removeEventListener("beforeunload", handleBeforeUnload);
+      sheenObs.disconnect();
       cancelAnimationFrame(rafId);
       lenis.destroy();
       lenisRef.current = null;

@@ -8,7 +8,8 @@
   --font-nav: var(--font-syne);
   --color-paper: #f1efe8;
   --color-ink: #111111;
-  --color-accent: #ff4d00;
+  --color-accent: #e11d2a; /* RCB red */
+  --color-gold: #e0b13c; /* RCB gold */
 }
 
 html {
@@ -20,7 +21,7 @@ html {
     @apply bg-ink text-paper overflow-x-hidden font-sans;
   }
   ::selection {
-    background: #ff4d00;
+    background: #e11d2a;
     color: #f1efe8;
   }
 }
@@ -45,4 +46,81 @@ html {
 
 ::-webkit-scrollbar { width: 8px; }
 ::-webkit-scrollbar-track { background: #111; }
-::-webkit-scrollbar-thumb { background: #ff4d00; }
+::-webkit-scrollbar-thumb { background: #e11d2a; }
+
+/* ── RCB gold: real metallic gradient + a slow sheen sweep ───────── */
+.gold-shine,
+.red-shine,
+.cream-shine,
+.black-shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.red-shine {
+  background: linear-gradient(120deg, #9d1019 0%, #ff4a52 22%, #e11d2a 42%, #a3121c 62%, #f0464e 82%, #b3141f 100%);
+}
+.gold-shine {
+  background: linear-gradient(120deg, #c4912a 0%, #f6dc84 20%, #e0b13c 38%, #b8841f 60%, #f3d36f 80%, #c99a2e 100%);
+}
+.gold-shine::after,
+.red-shine::after,
+.cream-shine::after,
+.black-shine::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 35%;
+  background: linear-gradient(100deg, transparent 0%, rgba(255, 255, 255, 0.5) 50%, transparent 100%);
+  transform: translateX(-120%) skewX(-18deg);
+  animation: sheen 7s ease-in-out infinite;
+  will-change: transform; /* keep the sweep on its own GPU layer */
+  backface-visibility: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+/* paused by SmoothScroll when the section is offscreen */
+.sheen-off::after { animation-play-state: paused; }
+@keyframes sheen {
+  0% { transform: translateX(-120%) skewX(-18deg); }
+  40%, 100% { transform: translateX(420%) skewX(-18deg); }
+}
+.gold-shine > *,
+.red-shine > * { position: relative; z-index: 1; }
+/* cream/black: sheen sits behind content (isolation + z -1), so children keep their own positioning */
+.cream-shine::after,
+.black-shine::after { z-index: -1; }
+
+/* cream: soft warm metallic paper */
+.cream-shine {
+  background: linear-gradient(120deg, #e9e6db 0%, #faf8f1 22%, #f1efe8 42%, #e6e3d7 62%, #f9f7f0 82%, #ebe8dc 100%);
+}
+.cream-shine::after { background: linear-gradient(100deg, transparent 0%, rgba(255, 255, 255, 0.8) 50%, transparent 100%); }
+/* black: subtle sheen so it doesn't wash out */
+.black-shine::after { background: linear-gradient(100deg, transparent 0%, rgba(255, 255, 255, 0.07) 50%, transparent 100%); }
+
+/* gold chips on hover */
+.chip-gold:hover {
+  background: linear-gradient(120deg, #c4912a 0%, #f6dc84 30%, #e0b13c 55%, #b8841f 100%);
+  border-color: transparent;
+  color: #111;
+}
+
+/* thin red → gold rule used for section lines on dark backgrounds */
+.rule-rcb {
+  border-image: linear-gradient(90deg, #e11d2a, #e0b13c) 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gold-shine::after,
+.red-shine::after,
+.cream-shine::after,
+.black-shine::after { animation: none; display: none; }
+}
+
+/* glossy black: faint diagonal highlight so dark sections feel polished, not flat */
+.black-shine {
+  background: linear-gradient(135deg, #0a0a0a 0%, #1c1c1e 36%, #0c0c0d 54%, #19191b 78%, #0a0a0a 100%);
+}

@@ -5,7 +5,7 @@ import { Reveal, SectionHead } from "./ui";
 
 export default function Education() {
   return (
-    <section id="education" className="relative z-20 bg-paper text-ink px-6 md:px-12 pt-20 md:pt-24 pb-20 md:pb-24">
+    <section data-nav="light" id="education" className="relative z-20 cream-shine text-ink px-6 md:px-12 pt-20 md:pt-24 pb-20 md:pb-24">
       <div className="max-w-[1400px] mx-auto">
         <SectionHead num="03" label="Education" lines={["Where I", "learned"]} />
 

@@ -15,6 +15,7 @@ export default function CustomCursor() {
   const dotRef = useRef<HTMLDivElement>(null);
   const mouse = useRef({ x: -100, y: -100 });
   const pos = useRef({ x: -100, y: -100 });
+  const lastTarget = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     if (!window.matchMedia("(pointer: fine)").matches) return;
@@ -24,6 +25,8 @@ export default function CustomCursor() {
       mouse.current = { x: e.clientX, y: e.clientY };
       setVisible(true);
       const t = e.target as HTMLElement | null;
+      if (t === lastTarget.current) return; // same element: skip DOM queries + state work
+      lastTarget.current = t;
       const labelEl = t?.closest<HTMLElement>("[data-cursor]");
       setLabel(labelEl?.dataset.cursor ?? "");
       setHovered(Boolean(t?.closest("a, button, input, textarea, [role='button'], [data-cursor]")));
@@ -66,7 +69,13 @@ export default function CustomCursor() {
       ref={dotRef}
       className={`fixed top-0 left-0 z-[9999] pointer-events-none rounded-full flex items-center justify-center will-change-transform transition-opacity duration-200 ${
         visible ? "opacity-100" : "opacity-0"
-      } ${label ? "bg-accent" : "bg-white mix-blend-difference"}`}
+      } ${
+        label
+          ? "bg-accent"
+          : hovered
+          ? "bg-accent/15 ring-2 ring-accent"
+          : "bg-accent ring-2 ring-paper"
+      }`}
       style={{
         width: size,
         height: size,

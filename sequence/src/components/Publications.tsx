@@ -5,9 +5,9 @@ import { Reveal, SectionHead } from "./ui";
 
 export default function Publications() {
   return (
-    <section id="publications" className="relative z-20 bg-accent text-ink px-6 md:px-12 pt-20 md:pt-24 pb-20 md:pb-24">
-      <div className="max-w-[1400px] mx-auto">
-        <SectionHead num="05" label="Publications" lines={["Words in", "print"]} note="Click to read" dot="text-paper" />
+    <section data-nav="gold" id="publications" className="relative z-20 gold-shine text-ink px-6 md:px-12 pt-20 md:pt-24 pb-20 md:pb-24">
+      <div className="relative z-10 max-w-[1400px] mx-auto">
+        <SectionHead num="05" label="Publications" lines={["Words in", "print"]} note="Click to read" dot="text-accent" />
 
         <ul className="border-t-[3px] border-ink">
           {publications.map((p, i) => (
@@ -19,8 +19,8 @@ export default function Publications() {
                   className="group relative grid grid-cols-[auto_1fr_auto] md:grid-cols-[140px_1fr_auto] items-start gap-4 md:gap-10 border-b-[3px] border-ink py-8 px-2 transition-colors duration-500 ease-out hover:bg-ink hover:text-paper"
                 >
                   <span
-                    className="font-display text-4xl md:text-6xl tracking-tighter text-transparent leading-none"
-                    style={{ WebkitTextStroke: "2px currentColor" }}
+                    className="font-display text-4xl md:text-6xl tracking-tighter leading-none"
+                    style={{ WebkitTextStroke: "2px currentColor", WebkitTextFillColor: "transparent" }}
                   >
                     {p.year}
                   </span>

@@ -32,18 +32,18 @@ function Magnetic({ children, strength = 0.35 }: { children: React.ReactNode; st
 const links = [
   { label: "US", value: "+1 (217) 621-0538", href: "tel:+12176210538" },
   { label: "IN", value: "+91 63661 20580", href: "tel:+916366120580" },
-  { label: "LinkedIn", value: "adithya-shashikumaar-gurikar ↗", href: "https://www.linkedin.com/in/adithya-shashikumaar-gurikar", external: true },
+  { label: "LinkedIn", value: "View profile ↗", href: "https://www.linkedin.com/in/adithya-shashikumaar-gurikar", external: true },
   { label: "GitHub", value: "adithya-gurikar ↗", href: "https://github.com/adithya-gurikar", external: true },
 ];
 
 export default function Contact() {
   return (
-    <section id="contact" className="relative z-20 bg-ink text-paper px-6 md:px-12 pt-24 pb-10 overflow-hidden">
+    <section data-nav="dark" id="contact" className="relative z-20 black-shine text-paper px-6 md:px-12 pt-24 pb-10 overflow-hidden">
       <div className="max-w-[1400px] mx-auto">
         <div className="flex items-center justify-between font-display text-[10px] md:text-[11px] uppercase tracking-[0.14em] border-b border-paper/30 pb-3 mb-12">
           <span>[ 07 ] Contact</span>
           <span className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-accent animate-pulse" /> Available for new opportunities
+            <span className="h-2 w-2 rounded-full bg-accent animate-pulse" /> Open to Summer 2027 internships and full-time roles
           </span>
         </div>
 
@@ -56,7 +56,7 @@ export default function Contact() {
             <a
               href="mailto:adithyagurikar10@gmail.com"
               data-cursor="Email"
-              className="inline-block bg-accent text-paper font-bold text-lg md:text-2xl px-8 py-5 rounded-full break-all"
+              className="inline-block red-shine text-paper font-bold text-lg md:text-2xl px-8 py-5 rounded-full break-all"
             >
               adithyagurikar10@gmail.com →
             </a>
@@ -72,7 +72,7 @@ export default function Contact() {
               rel={l.external ? "noopener noreferrer" : undefined}
               className="group p-6 md:border-r border-paper/30 last:border-r-0 border-b md:border-b-0 hover:bg-paper hover:text-ink transition-colors duration-300"
             >
-              <div className="font-mono text-xs uppercase tracking-widest text-accent mb-2">{l.label}</div>
+              <div className="font-mono text-xs uppercase tracking-widest text-gold mb-2">{l.label}</div>
               <div className="text-lg md:text-xl font-medium break-all">{l.value}</div>
             </a>
           ))}
@@ -80,7 +80,6 @@ export default function Contact() {
 
         <div className="mt-16 flex justify-between font-mono text-xs uppercase tracking-widest text-paper/50">
           <span>© {new Date().getFullYear()} Adithya Shashikumaar Gurikar</span>
-          <span>Built with Next.js</span>
         </div>
       </div>
     </section>

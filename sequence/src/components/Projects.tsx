@@ -11,7 +11,7 @@ const projects = [
       "Containerized Python service on the Google Drive API with OAuth 2.0 and resumable uploads, scheduled on Kubernetes via a CronJob with retries and persistent volumes.",
     tags: ["Python", "Docker", "Kubernetes", "OAuth 2.0"],
     kind: "DevOps",
-    color: "#2b59ff",
+    color: "#e11d2a",
     link: "https://github.com/adithya-gurikar/Back-Up-service-using-docker-and-Kubernetes",
   },
   {
@@ -31,7 +31,7 @@ const projects = [
       "Regression pipeline on NASA Ames data benchmarking 6 models. CatBoost won with R² 0.988, plus a hybrid recommender to help farmers tune cultivation.",
     tags: ["CatBoost", "xGBoost", "Scikit-learn", "Hyperopt"],
     kind: "Machine Learning",
-    color: "#00a86b",
+    color: "#8f0f16",
     link: "https://github.com/TejasB02/Framework-for-Data-Driven-Spirulina-Cultivation-Recommendations",
   },
 ];
@@ -46,9 +46,9 @@ export default function Projects() {
   const sy = useSpring(y, { stiffness: 220, damping: 24 });
 
   return (
-    <section
+    <section data-nav="light"
       id="projects"
-      className="relative z-20 bg-paper text-ink px-6 md:px-12 pb-32 pt-8"
+      className="relative z-20 cream-shine text-ink px-6 md:px-12 pb-32 pt-8"
       onMouseMove={(e) => {
         x.set(e.clientX + 24);
         y.set(e.clientY - 120);

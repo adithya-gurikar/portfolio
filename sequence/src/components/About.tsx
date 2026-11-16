@@ -28,7 +28,7 @@ export default function About() {
   const words = statement.split(" ");
 
   return (
-    <section id="about" className="relative z-20 bg-paper text-ink">
+    <section data-nav="light" id="about" className="relative z-20 cream-shine text-ink">
       <div className="px-6 md:px-12 pt-20 md:pt-24 pb-20 md:pb-24 max-w-[1400px] mx-auto">
         <div className="flex items-center justify-between font-display text-[10px] md:text-[11px] uppercase tracking-[0.14em] mb-10 border-b-[3px] border-ink pb-3">
           <span>[ 01 ] About</span>
