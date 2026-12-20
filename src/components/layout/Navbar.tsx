@@ -4,10 +4,11 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
 const links = [
+  { label: "Home", id: "home", mobile: false },
   { label: "About", id: "about", mobile: false },
   { label: "Skills", id: "skills", mobile: false },
   { label: "Experience", id: "experience", mobile: false },
-  { label: "Work", id: "projects", mobile: true },
+  { label: "Projects", id: "projects", mobile: true },
   { label: "Contact", id: "contact", mobile: true },
 ];
 
@@ -18,7 +19,7 @@ export default function Navbar() {
 
   // Highlight the section currently crossing the middle of the viewport
   useEffect(() => {
-    const ids = ["about", "skills", "education", "experience", "publications", "projects", "contact"];
+    const ids = ["home", "about", "skills", "education", "experience", "publications", "projects", "contact"];
     const obs = new IntersectionObserver(
       (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
       { rootMargin: "-45% 0px -50% 0px" }
@@ -96,25 +97,38 @@ export default function Navbar() {
         <button onClick={() => scrollTo(0)} className="text-lg font-extrabold tracking-tight" data-cursor="Top">
           A.G<span className="text-accent">●</span>
         </button>
-        <nav className="flex items-center gap-5 md:gap-9">
-          {links.map((l) => (
-            <button
-              key={l.id}
-              onClick={() => scrollTo(`#${l.id}`)}
-              className={`group relative ${l.mobile ? "" : "hidden md:block"}`}
-            >
-              {l.label}
-              <span
-                className={`absolute left-0 -bottom-1 h-[2px] w-full origin-left bg-current transition-transform duration-500 ease-out ${
-                  active === l.id ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
-                }`}
-              />
-            </button>
-          ))}
+        <nav className="flex items-center gap-1 md:gap-1.5 font-mono text-[12px] font-medium tracking-[0.1em]">
+          {links.map((l, i) => {
+            const on = active === l.id;
+            return (
+              <button
+                key={l.id}
+                onClick={() => scrollTo(l.id === "home" ? 0 : `#${l.id}`)}
+                className={`group relative px-3 py-1.5 rounded-full transition-colors duration-300 ${
+                  l.mobile ? "" : "hidden md:block"
+                } ${on ? "text-paper" : "hover:text-accent"}`}
+              >
+                {/* red pill that slides to whichever section is active */}
+                {on && (
+                  <motion.span
+                    layoutId="nav-pill"
+                    className="absolute inset-0 rounded-full bg-accent"
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                  />
+                )}
+                <span className="relative flex items-baseline gap-1.5">
+                  <span className={`hidden lg:inline text-[9px] ${on ? "text-paper/70" : "opacity-50"}`}>
+                    {String(i).padStart(2, "0")}
+                  </span>
+                  {l.label}
+                </span>
+              </button>
+            );
+          })}
           <a
             href="/resume.pdf"
             target="_blank"
-            className={`border-2 border-current px-3 py-1.5 transition-colors duration-300 ${tone.btn}`}
+            className={`ml-2 md:ml-3 rounded-full border-2 border-current px-3.5 py-1.5 transition-colors duration-300 ${tone.btn}`}
           >
             Resume ↗
           </a>

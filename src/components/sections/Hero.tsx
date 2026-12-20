@@ -171,7 +171,7 @@ export default function Hero() {
   }, [radius, reduce]);
 
   return (
-    <section data-nav="dark"
+    <section data-nav="dark" id="home"
       className="relative z-10 min-h-screen black-shine text-paper flex flex-col justify-end px-6 md:px-12 pb-10 pt-28 overflow-hidden"
       onMouseMove={(e) => {
         const r = e.currentTarget.getBoundingClientRect();

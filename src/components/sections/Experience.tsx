@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
 import { experience } from "@/data";
-import { Reveal, SectionHead } from "./ui";
+import { Reveal, SectionHead } from "@/components/ui";
 
 export default function Experience() {
   const ref = useRef<HTMLDivElement>(null);

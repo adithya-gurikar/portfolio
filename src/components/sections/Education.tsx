@@ -1,7 +1,7 @@
 "use client";
 
 import { education } from "@/data";
-import { Reveal, SectionHead } from "./ui";
+import { Reveal, SectionHead } from "@/components/ui";
 
 export default function Education() {
   return (
@@ -26,6 +26,17 @@ export default function Education() {
                   </div>
                   <div className="md:pl-16">
                     <p className="text-lg md:text-xl font-medium mt-2 text-accent">{e.degree}</p>
+                    {/* Coursework: dashed "stub" tags, like tear-off course slips */}
+                    {e.coursework.length > 0 && (
+                      <div className="mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-2">
+                        <span className="font-mono text-[11px] uppercase tracking-widest opacity-60 mr-1">Coursework</span>
+                        {e.coursework.map((c) => (
+                          <span key={c} className="border border-dashed border-current px-3 py-1 font-mono text-xs md:text-[13px]">
+                            {c}
+                          </span>
+                        ))}
+                      </div>
+                    )}
                     {/* grid-rows trick animates height smoothly with no layout jank */}
                     <div className="grid max-md:grid-rows-[1fr] grid-rows-[0fr] group-hover:grid-rows-[1fr] transition-[grid-template-rows] duration-500 ease-out">
                       <div className="overflow-hidden">

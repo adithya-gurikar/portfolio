@@ -1,13 +1,13 @@
 "use client";
 
 import { publications } from "@/data";
-import { Reveal, SectionHead } from "./ui";
+import { Reveal, SectionHead } from "@/components/ui";
 
 export default function Publications() {
   return (
     <section data-nav="gold" id="publications" className="relative z-20 gold-shine text-ink px-6 md:px-12 pt-20 md:pt-24 pb-20 md:pb-24">
       <div className="relative z-10 max-w-[1400px] mx-auto">
-        <SectionHead num="05" label="Publications" lines={["Words in", "print"]} note="Click to read" dot="text-accent" />
+        <SectionHead num="05" label="Publications" lines={["Words in", "print"]} dot="text-accent" />
 
         <ul className="border-t-[3px] border-ink">
           {publications.map((p, i) => (

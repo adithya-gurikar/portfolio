@@ -21,13 +21,15 @@ export const education = [
     school: "University of Illinois Urbana-Champaign",
     degree: "Master of Computer Science",
     years: "Expected May 2028",
-    detail: "Relevant coursework: Database Systems, Advanced Data Management, Applied Machine Learning.",
+    detail: "Urbana-Champaign, Illinois.",
+    coursework: ["Database Systems", "Advanced Data Management", "Applied Machine Learning"],
   },
   {
     school: "PES University",
     degree: "B.Tech in Computer Science and Engineering",
     years: "2021 — 2025",
     detail: "Bengaluru, India.",
+    coursework: [] as string[], // TODO: add PES coursework
   },
 ];
 

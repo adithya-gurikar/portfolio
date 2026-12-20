@@ -12,8 +12,8 @@ export const metadata: Metadata = {
   description: "Adithya Shashikumaar Gurikar: data engineer and MS Computer Science student at UIUC, building GenAI products, ETL pipelines and distributed systems.",
 };
 
-import SmoothScroll from "@/components/SmoothScroll";
-import CustomCursor from "@/components/CustomCursor";
+import SmoothScroll from "@/components/layout/SmoothScroll";
+import CustomCursor from "@/components/layout/CustomCursor";
 
 export default function RootLayout({
   children,

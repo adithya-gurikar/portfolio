@@ -57,9 +57,9 @@ export default function Projects() {
       <div className="max-w-[1400px] mx-auto">
         <div className="flex items-end justify-between border-b-[3px] border-ink pb-3 mb-0">
           <h2 className="font-display uppercase text-[14vw] md:text-[9vw] leading-[0.85] tracking-tighter">
-            Selected<br />Work<span className="text-accent">.</span>
+            Projects<span className="text-accent">.</span>
           </h2>
-          <span className="font-display text-[10px] md:text-[11px] uppercase tracking-[0.14em] mb-2">[ 06 ] {String(projects.length).padStart(2, "0")} projects</span>
+          <span className="font-display text-[10px] md:text-[11px] uppercase tracking-[0.14em] mb-2">[ 06 ] Projects</span>
         </div>
 
         <ul onMouseLeave={() => setActive(null)}>
